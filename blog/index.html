@@ -3,49 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="btea.dev blog — writeups, projects, and thoughts.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Security research writeups on web exploitation, privacy, and self-hosting.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#FFFDF7">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none';">
 <meta name="author" content="btea">
 <meta name="robots" content="noarchive">
-<link rel="alternate" type="application/atom+xml" title="btea.dev blog" href="/feed.xml">
 <link rel="canonical" href="https://btea.dev/blog/">
-<meta property="og:title" content="blog / btea.dev">
-<meta property="og:description" content="btea.dev blog — writeups, projects, and thoughts.">
+<meta property="og:title" content="Blog / btea.dev">
+<meta property="og:description" content="Security research writeups on web exploitation, privacy, and self-hosting.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://btea.dev/blog/">
-<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="btea.dev">
+<meta property="og:image" content="https://btea.dev/images/og-card.png">
+<meta property="og:image:alt" content="btea.dev">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/Redaction_50-Regular.woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
-<title>blog / btea.dev</title>
+<title>Blog / btea.dev</title>
 </head>
 <body>
-<a class="skip-link" href="#main">skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
 <header>
-<h1>blog</h1>
-<nav><a href="/">home</a> <a href="/uses/">uses</a> <a href="/homelab/">lab</a> <a href="/blog/" aria-current="page">blog</a></nav>
+<h1>Blog</h1>
+<nav><a href="/">Home</a> <a href="/hardware/">Hardware</a> <a href="/blog/" aria-current="page">Blog</a></nav>
 </header>
 <main id="main">
-<p class="blog-intro">web exploitation writeups along with some other stuff. subscribe via the <a href="/feed.xml">atom feed</a>.</p>
+<p class="blog-intro">Web exploitation writeups, plus notes on privacy and self-hosting.</p>
 <ul class="blog-list">
 <li class="blog-item">
-<h2 class="blog-title"><a href="./searching-privately.html">enhancing search privacy</a></h2>
-<p class="blog-meta"><time datetime="2026-08-24">august 24, 2026</time> · ~4 min read</p>
-<p class="blog-excerpt">How I search during security research without telling search engines, my ISP, or the target: self-hosted SearXNG behind a WireGuard kill switch, plus the browser habits that actually matter.</p>
+<h2 class="blog-title"><a href="/blog/searching-privately.html">Enhancing search privacy</a></h2>
+<p class="blog-meta"><time datetime="2026-08-24">August 24, 2026</time> · ~4 min read</p>
+<p class="blog-excerpt">How I search during security research without exposing queries to search engines, my ISP, or the target: self-hosted SearXNG behind a WireGuard kill switch, plus the browser habits that matter.</p>
 </li>
 <li class="blog-item">
-<h2 class="blog-title"><a href="./codetyper-still-broken.html">still broken: re-assessing codetyper.in after patches</a></h2>
-<p class="blog-meta"><time datetime="2026-06-29">june 29, 2026</time> · codetyper series, part 2 · ~4 min read</p>
-<p class="blog-excerpt">A live re-assessment of codetyper.in after the vendor claimed patches. The admin IDOR was fixed, but almost everything else wasn't. New mass-assignment bugs, an anti-cheat bypass via the public bundle formula, and a demonstrated path to #1 on the Python leaderboard in about 3 minutes.</p>
+<h2 class="blog-title"><a href="/blog/codetyper-still-broken.html">Still broken: re-assessing codetyper.in after patches</a></h2>
+<p class="blog-meta"><time datetime="2026-06-29">June 29, 2026</time> · Codetyper series, part 2 · ~5 min read</p>
+<p class="blog-excerpt">A live re-assessment of codetyper.in after the vendor claimed patches. The admin IDOR was fixed; nearly everything else was not. New mass-assignment bugs, an anti-cheat bypass using the public bundle formula, and a path to #1 on the Python leaderboard in about three minutes.</p>
 </li>
 <li class="blog-item">
-<h2 class="blog-title"><a href="./from-regular-user-to-super-admin.html">from regular user to super admin: hacking codetyper.in</a></h2>
-<p class="blog-meta"><time datetime="2026-04-21">april 21, 2026</time> · codetyper series, part 1 · ~4 min read</p>
-<p class="blog-excerpt">A writeup on how I went from curious visitor to full admin access on codetyper.in by exploiting misconfigured RLS policies and an IDOR vulnerability, all starting from a single JS bundle.</p>
+<h2 class="blog-title"><a href="/blog/from-regular-user-to-super-admin.html">From regular user to super admin: hacking codetyper.in</a></h2>
+<p class="blog-meta"><time datetime="2026-04-21">April 21, 2026</time> · Codetyper series, part 1 · ~5 min read</p>
+<p class="blog-excerpt">How I went from a curious visitor to full admin access on codetyper.in by exploiting misconfigured RLS policies and an IDOR, starting from a single JS bundle.</p>
 </li>
 </ul>
 </main>
 
-<footer><p>© 2026 btea.dev · <a href="https://github.com/itsbt125/btea.dev" target="_blank" rel="noopener noreferrer">source code</a></p></footer>
+<footer><p>© 2026 btea.dev · <a href="https://github.com/itsbt125/btea.dev" target="_blank" rel="noopener noreferrer">Source code</a></p></footer>
 </body>
 </html>

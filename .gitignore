@@ -1,3 +1,5 @@
 __pycache__/
 dev-server.py
+dev-editor.js
+dev-editor.css
 *.pyc

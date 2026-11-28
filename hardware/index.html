@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="My hardware and self-hosted services.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#FFFDF7">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none';">
+<meta name="author" content="btea">
+<meta name="robots" content="noarchive">
+<link rel="canonical" href="https://btea.dev/hardware/">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/Redaction_50-Regular.woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<meta property="og:title" content="Hardware / btea.dev">
+<meta property="og:description" content="My hardware and self-hosted services.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://btea.dev/hardware/">
+<meta property="og:site_name" content="btea.dev">
+<meta property="og:image" content="https://btea.dev/images/og-card.png">
+<meta property="og:image:alt" content="btea.dev">
+<meta name="twitter:card" content="summary_large_image">
+<title>Hardware / btea.dev</title>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+<h1>Hardware</h1>
+<nav><a href="/">Home</a> <a href="/hardware/" aria-current="page">Hardware</a> <a href="/blog/">Blog</a></nav>
+</header>
+<main id="main">
+<p class="post-meta">Self-hosting keeps my data in my hands.</p>
+
+<h2>My servers</h2>
+<ul>
+<li><strong>Raspberry Pi 5</strong>: proxy manager and monitoring node.</li>
+<li><strong>Old gaming laptop</strong>: Proxmox host with a mobile RTX GPU, and the host for this site.</li>
+<li><strong>Ryzen 7 5800X server</strong>: 32 GB DDR4 and an RTX 3080 10 GB, my malware analysis node and a key part of my research.</li>
+</ul>
+
+<h2>Services</h2>
+<p>About fifteen to twenty services run behind a reverse proxy, grouped roughly by purpose:</p>
+<ul>
+<li><strong>Search</strong>: private metasearch tunneled through a VPN (<a href="/blog/searching-privately.html">details in my write-up</a>)</li>
+<li><strong>Knowledge</strong>: Kiwix and Trilium for notes, tasks, and a knowledge wiki.</li>
+<li><strong>Monitoring and metrics</strong>: metrics collection, log aggregation, dashboards, and uptime checks through Uptime Kuma, Grafana, and ntfy.</li>
+<li><strong>Files</strong>: copyparty, my file server.</li>
+<li><strong>Chat</strong>: self-hosted Matrix for private messaging (very underused).</li>
+<li><strong>Tools</strong>: file conversion, dashboards, and local AI endpoints.</li>
+</ul>
+
+<h2>Why self-host?</h2>
+<p>I find that managing infrastructure is genuinely enjoyable, and I prefer keeping control of my own data.</p>
+</main>
+
+<footer><p>© 2026 btea.dev · <a href="https://github.com/itsbt125/btea.dev" target="_blank" rel="noopener noreferrer">Source code</a></p></footer>
+</body>
+</html>
