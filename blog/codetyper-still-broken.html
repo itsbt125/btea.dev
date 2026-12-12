@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="A live re-assessment of codetyper.in after vendor patches. Most round-1 findings still open, plus new mass-assignment and anti-cheat bypasses.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#FFFDF7">
+<meta name="theme-color" content="#F4F1E8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none';">
 <meta name="author" content="btea">
 <meta name="robots" content="noarchive">
@@ -22,18 +22,50 @@
 <meta property="og:image" content="https://btea.dev/images/og-card.png">
 <meta property="og:image:alt" content="btea.dev">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="font" type="font/woff2" href="../fonts/Redaction_50-Regular.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4.woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <title>Still broken: re-assessing codetyper.in / btea.dev</title>
 </head>
 <body class="article">
 <a class="skip-link" href="#main">skip to content</a>
 <header>
-<h1>Still broken: re-assessing codetyper.in after patches</h1>
-<nav><a href="/">Home</a> <a href="/hardware/">Hardware</a> <a href="/blog/" aria-current="page">Blog</a></nav>
+<a class="wordmark" href="/">~/btea</a>
+<nav><a href="/">Home</a> <a href="/homelab/">Homelab</a> <a href="/projects/">Projects</a> <a href="/blog/" aria-current="page">Blog</a> <a href="/gallery/">Gallery</a></nav>
 </header>
 <main id="main">
+<h1>Still broken: re-assessing codetyper.in after patches</h1>
 <p class="post-meta"><time datetime="2026-06-29">June 29, 2026</time> · Codetyper series, part 2 · ~5 min read</p>
+
+<aside class="tldr" aria-label="Summary">
+<p class="tldr-title">TL;DR</p>
+<ul>
+<li>Admin IDOR: fixed.</li>
+<li>Anon data leaks (profiles, sessions, ghost_recordings): still open. Moderation metadata now exposed too.</li>
+<li><code>profiles</code> mass assignment: set <code>is_plus</code>, streaks, username, <code>is_bot</code>, whatever you want.</li>
+<li>Anti-cheat: formula is in the public bundle. Submit matching scores, pass unflagged.</li>
+<li>I hit #1 on the Python leaderboard in 3 minutes.</li>
+<li>Fix: column-level write protection, hard-reject mismatches, RLS on <code>ghost_recordings</code>.</li>
+</ul>
+</aside>
+
+<details class="article-toc">
+<summary>Contents</summary>
+<ol>
+<li><a href="#context">Context</a></li>
+<li><a href="#patch-status">Patch status</a></li>
+<li><a href="#mass-assign">Profiles mass assignment</a></li>
+<li><a href="#username">Username takeover</a></li>
+<li><a href="#session-forge">Session forgery</a></li>
+<li><a href="#achievements">Self-grant achievements</a></li>
+<li><a href="#profile-result">The result</a></li>
+<li><a href="#regressions">Still anon-readable</a></li>
+<li><a href="#chain">Full chain</a></li>
+<li><a href="#blocked">What's blocked</a></li>
+<li><a href="#fix">Fix</a></li>
+<li><a href="#timeline">Timeline</a></li>
+</ol>
+</details>
 
 <h2 id="context"><a href="#context">#</a> Context</h2>
 <p>In April 2026 I disclosed several critical vulnerabilities in <a href="./from-regular-user-to-super-admin.html">codetyper.in</a>. The vendor patched the admin IDOR, so I retested in late May and late June to see what else had changed. The IDOR fix held; most other findings did not.</p>
@@ -75,7 +107,11 @@
   {"nckpm":600, "accuracy":97.5, "deft_score":1096, "tier":"ELITE"}
   -->  HTTP 201, not flagged</code></pre>
 <p>Twenty forged sessions later my test account hit <strong>#1 on the Python leaderboard</strong> with a rolling average of 1027.75 (previous #1 was 961).</p>
-<p><img src="../images/blog/leaderboard.png" alt="#1 position on the codetyper.in Python leaderboard after submitting 20 forged sessions" loading="lazy" decoding="async" width="638" height="714"></p>
+<p><picture>
+<source srcset="../images/blog/leaderboard.avif" type="image/avif">
+<source srcset="../images/blog/leaderboard.webp" type="image/webp">
+<img src="../images/blog/leaderboard.png" alt="#1 position on the codetyper.in Python leaderboard after submitting 20 forged sessions" loading="lazy" decoding="async" width="638" height="714">
+</picture></p>
 
 <h2 id="achievements"><a href="#achievements">#</a> Self-grant achievements</h2>
 <p><code>user_achievements</code> has no RLS on INSERT, and the <code>achievements</code> table is anon-readable, so every achievement ID is known. Grant yourself whatever:</p>
@@ -88,7 +124,11 @@ POST /rest/v1/user_achievements
 
 <h2 id="profile-result"><a href="#profile-result">#</a> The result</h2>
 <p>Combined with the mass-assignment PATCH above, the forged profile looked like this:</p>
-<p><img src="../images/blog/forged-profile.png" alt="Forged codetyper.in profile showing Plus badge, 999-day streak, ELITE tier, and all achievements" loading="lazy" decoding="async" width="638" height="704"></p>
+<p><picture>
+<source srcset="../images/blog/forged-profile.avif" type="image/avif">
+<source srcset="../images/blog/forged-profile.webp" type="image/webp">
+<img src="../images/blog/forged-profile.png" alt="Forged codetyper.in profile showing Plus badge, 999-day streak, ELITE tier, and all achievements" loading="lazy" decoding="async" width="638" height="704">
+</picture></p>
 
 <h2 id="regressions"><a href="#regressions">#</a> Still anon-readable</h2>
 <ul>
@@ -140,18 +180,6 @@ select=user_id,profiles(username),snippets(content),recording_json&limit=10" \
 
 <hr>
 
-<h2 id="tldr"><a href="#tldr">#</a> TL;DR</h2>
-<ul>
-<li>Admin IDOR: fixed.</li>
-<li>Anon data leaks (profiles, sessions, ghost_recordings): still open. Moderation metadata now exposed too.</li>
-<li><code>profiles</code> mass assignment: set <code>is_plus</code>, streaks, username, <code>is_bot</code>, whatever you want.</li>
-<li>Anti-cheat: formula is in the public bundle. Submit matching scores, pass unflagged.</li>
-<li>I hit #1 on the Python leaderboard in 3 minutes.</li>
-<li>Fix: column-level write protection, hard-reject mismatches, RLS on <code>ghost_recordings</code>.</li>
-</ul>
-
-<hr>
-
 <p><em>All testing performed with authorization. Only throwaway accounts were modified; changes were reverted promptly after disclosure. No other user data was touched. Disclosure: AI tools were used in preparing this page.</em></p>
 
 <p class="related">Related: <a href="/blog/from-regular-user-to-super-admin.html">From regular user to super admin: hacking codetyper.in</a>, part 1, where all this started.</p>
@@ -160,6 +188,6 @@ select=user_id,profiles(username),snippets(content),recording_json&limit=10" \
 </main>
 
 <footer><p>© 2026 btea.dev · <a href="https://github.com/itsbt125/btea.dev" target="_blank" rel="noopener noreferrer">Source code</a></p></footer>
-<script src="post.js" defer></script>
+<script src="post.js?v=2026-12-12" defer></script>
 </body>
 </html>

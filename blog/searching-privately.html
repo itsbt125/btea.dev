@@ -8,12 +8,13 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="How I search privately during security research: self-hosted SearXNG behind a WireGuard kill switch, plus the browser habits that actually matter.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#FFFDF7">
+<meta name="theme-color" content="#F4F1E8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none';">
 <meta name="author" content="btea">
 <meta name="robots" content="noarchive">
 <link rel="canonical" href="https://btea.dev/blog/searching-privately.html">
-<link rel="preload" as="font" type="font/woff2" href="../fonts/Redaction_50-Regular.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4.woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <title>Enhancing search privacy / btea.dev</title>
 <meta property="og:title" content="Enhancing search privacy">
@@ -29,11 +30,33 @@
 <body class="article">
 <a class="skip-link" href="#main">skip to content</a>
 <header>
-<h1>Enhancing search privacy</h1>
-<nav><a href="/">Home</a> <a href="/hardware/">Hardware</a> <a href="/blog/" aria-current="page">Blog</a></nav>
+<a class="wordmark" href="/">~/btea</a>
+<nav><a href="/">Home</a> <a href="/homelab/">Homelab</a> <a href="/projects/">Projects</a> <a href="/blog/" aria-current="page">Blog</a> <a href="/gallery/">Gallery</a></nav>
 </header>
 <main id="main">
+<h1>Enhancing search privacy</h1>
 <p class="post-meta"><time datetime="2026-08-24">August 24, 2026</time> · ~4 min read</p>
+
+<aside class="tldr" aria-label="Summary">
+<p class="tldr-title">TL;DR</p>
+<ul>
+<li>Self-hosted SearXNG behind a WireGuard kill switch: queries leave through the VPN and die with the tunnel.</li>
+<li>Verify the exit IP and DNS before trusting it. A tunnel that leaks is worse than none.</li>
+<li>Privacy is not anonymity. This shifts trust to the VPN provider, and it never replaces authorization.</li>
+</ul>
+</aside>
+
+<details class="article-toc">
+<summary>Contents</summary>
+<ol>
+<li><a href="#the-problem">What we're trying to solve</a></li>
+<li><a href="#the-stack">The stack</a></li>
+<li><a href="#setup">Setting it up</a></li>
+<li><a href="#verification">Proving it works</a></li>
+<li><a href="#habits">Browser habits that matter</a></li>
+<li><a href="#limits">Limits</a></li>
+</ol>
+</details>
 
 <h2 id="the-problem"><a href="#the-problem">#</a> What we're trying to solve</h2>
 <p>Search engines profile queries and hand that data to advertisers and law enforcement. When you search for a specific string during security research, your provider knows where that string came from, along with a trail of browser fingerprints. This post walks through the setup I use to keep those queries away from search engines, my ISP, and the target. You'll need a dedicated Linux server such as a <a href="https://www.raspberrypi.com/" target="_blank" rel="noopener noreferrer">Raspberry Pi</a>. I won't cover installing a distro like Debian, but in practice you only need Docker and a VPN subscription. The setup routes a private search aggregator (<a href="https://docs.searxng.org/" target="_blank" rel="noopener noreferrer">SearXNG</a>) through a VPN provider you trust, such as <a href="https://mullvad.net/" target="_blank" rel="noopener noreferrer">Mullvad</a>.</p>
@@ -89,6 +112,6 @@ docker exec gluetun sh -c 'nslookup example.com'
 </main>
 
 <footer><p>© 2026 btea.dev · <a href="https://github.com/itsbt125/btea.dev" target="_blank" rel="noopener noreferrer">Source code</a></p></footer>
-<script src="post.js" defer></script>
+<script src="post.js?v=2026-12-12" defer></script>
 </body>
 </html>

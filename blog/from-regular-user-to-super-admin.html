@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="How I went from a JS bundle to full admin access on codetyper.in.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#FFFDF7">
+<meta name="theme-color" content="#F4F1E8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none';">
 <meta name="author" content="btea">
 <meta name="robots" content="noarchive">
@@ -22,18 +22,44 @@
 <meta property="og:image" content="https://btea.dev/images/og-card.png">
 <meta property="og:image:alt" content="btea.dev">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="font" type="font/woff2" href="../fonts/Redaction_50-Regular.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4.woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <title>From regular user to super admin / btea.dev</title>
 </head>
 <body class="article">
 <a class="skip-link" href="#main">skip to content</a>
 <header>
-<h1>From regular user to super admin: hacking codetyper.in</h1>
-<nav><a href="/">Home</a> <a href="/hardware/">Hardware</a> <a href="/blog/" aria-current="page">Blog</a></nav>
+<a class="wordmark" href="/">~/btea</a>
+<nav><a href="/">Home</a> <a href="/homelab/">Homelab</a> <a href="/projects/">Projects</a> <a href="/blog/" aria-current="page">Blog</a> <a href="/gallery/">Gallery</a></nav>
 </header>
 <main id="main">
+<h1>From regular user to super admin: hacking codetyper.in</h1>
 <p class="post-meta"><time datetime="2026-04-21">April 21, 2026</time> · Codetyper series, part 1 · ~5 min read</p>
+
+<aside class="tldr" aria-label="Summary">
+<p class="tldr-title">TL;DR</p>
+<ul>
+<li><strong>RLS was off.</strong> 53 user profiles and sessions were readable by anyone with the anon key. (Leaderboards are public by design, so that is not an issue.)</li>
+<li><strong>IDOR in the admin check.</strong> Swapping my user ID for an admin's ID in the Supabase query granted super-admin access.</li>
+<li><strong>Biometric data leaked.</strong> Keystroke timing and ghost recordings were accessible without authentication.</li>
+<li><strong>Fix:</strong> Proper RLS + server-side authorization checks.</li>
+</ul>
+</aside>
+
+<details class="article-toc">
+<summary>Contents</summary>
+<ol>
+<li><a href="#step1">Read the bundle</a></li>
+<li><a href="#step2">Dump the database</a></li>
+<li><a href="#step3">Identify an admin</a></li>
+<li><a href="#step4">Become an admin</a></li>
+<li><a href="#step5">Biometric data exposure</a></li>
+<li><a href="#chain">The full chain</a></li>
+<li><a href="#vendor">Vendor response</a></li>
+<li><a href="#timeline">Disclosure timeline</a></li>
+</ol>
+</details>
 
 <h2 id="step1"><a href="#step1">#</a> Step 1: Read the bundle</h2>
 <p>When I tried to sign up for codetyper.in, the early-access code was verified entirely in the browser: an invalid code produced no network request. Inspecting the 1.2 MB JavaScript bundle revealed the Supabase project URL, anon key, and table names instead.</p>
@@ -193,16 +219,6 @@ grep -oP 'U\.from\("[^"]+"\)' bundle.js | sort -u
 
 <hr>
 
-<h2 id="tldr"><a href="#tldr">#</a> TL;DR</h2>
-<ul>
-<li><strong>RLS was off.</strong> 53 user profiles and sessions were readable by anyone with the anon key. (Leaderboards are public by design, so that is not an issue.)</li>
-<li><strong>IDOR in the admin check.</strong> Swapping my user ID for an admin's ID in the Supabase query granted super-admin access.</li>
-<li><strong>Biometric data leaked.</strong> Keystroke timing and ghost recordings were accessible without authentication.</li>
-<li><strong>Fix:</strong> Proper RLS + server-side authorization checks.</li>
-</ul>
-
-<hr>
-
 <p><em>All sensitive information was redacted. Testing performed with explicit authorization. No data was modified or destroyed. If I missed anything, contact me through the methods listed on the homepage.</em></p>
 
 <p class="related">Related: <a href="/blog/codetyper-still-broken.html">Still broken: re-assessing codetyper.in after patches</a>, the round 2/3 follow-up after the vendor claimed patches.</p>
@@ -211,6 +227,6 @@ grep -oP 'U\.from\("[^"]+"\)' bundle.js | sort -u
 </main>
 
 <footer><p>© 2026 btea.dev · <a href="https://github.com/itsbt125/btea.dev" target="_blank" rel="noopener noreferrer">Source code</a></p></footer>
-<script src="post.js" defer></script>
+<script src="post.js?v=2026-12-12" defer></script>
 </body>
 </html>
