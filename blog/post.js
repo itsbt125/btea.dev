@@ -31,11 +31,12 @@ document.addEventListener('DOMContentLoaded', function () {
         btn.textContent = 'copied';
         setTimeout(function () { btn.textContent = 'copy'; }, 1200);
       };
+      const failed = function () {
+        btn.textContent = 'failed';
+        setTimeout(function () { btn.textContent = 'copy'; }, 1200);
+      };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () {
-          btn.textContent = 'failed';
-          setTimeout(function () { btn.textContent = 'copy'; }, 1200);
-        });
+        navigator.clipboard.writeText(text).then(done, failed);
       } else {
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -43,8 +44,10 @@ document.addEventListener('DOMContentLoaded', function () {
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) {}
+        var copied = false;
+        try { copied = document.execCommand('copy'); } catch (e) {}
         document.body.removeChild(ta);
+        if (copied) done(); else failed();
       }
     });
     pre.appendChild(btn);

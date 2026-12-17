@@ -3,3 +3,4 @@ dev-server.py
 dev-editor.js
 dev-editor.css
 *.pyc
+.pi/local/

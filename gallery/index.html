@@ -9,7 +9,7 @@
 <meta name="description" content="A small photo gallery.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#F4F1E8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none';">
 <meta name="author" content="btea">
 <meta name="robots" content="noarchive">
 <link rel="canonical" href="https://btea.dev/gallery/">
@@ -38,63 +38,63 @@
 <div class="gallery">
 <figure>
 <picture>
-<source srcset="/images/gallery/the-bench.avif" type="image/avif">
-<source srcset="/images/gallery/the-bench.webp" type="image/webp">
-<img src="/images/gallery/the-bench.jpg" alt="An electronics bench with a multimeter, probes, and cables." width="900" height="1200" loading="eager" decoding="async">
+<source srcset="/images/gallery/the-bench-480.avif 480w, /images/gallery/the-bench.avif 900w" sizes="(max-width: 600px) 45vw, 290px" type="image/avif">
+<source srcset="/images/gallery/the-bench-480.webp 480w, /images/gallery/the-bench.webp 900w" sizes="(max-width: 600px) 45vw, 290px" type="image/webp">
+<img src="/images/gallery/the-bench.jpg" srcset="/images/gallery/the-bench-480.jpg 480w, /images/gallery/the-bench.jpg 900w" sizes="(max-width: 600px) 45vw, 290px" alt="An electronics bench with a multimeter, probes, and cables." width="900" height="1200" loading="eager" fetchpriority="high" decoding="async">
 </picture>
 <figcaption>iot hacking</figcaption>
 </figure>
 
 <figure>
 <picture>
-<source srcset="/images/gallery/teardown.avif" type="image/avif">
-<source srcset="/images/gallery/teardown.webp" type="image/webp">
-<img src="/images/gallery/teardown.jpg" alt="A laptop motherboard with the camera module disconnected." width="900" height="1200" loading="eager" decoding="async">
+<source srcset="/images/gallery/teardown-480.avif 480w, /images/gallery/teardown.avif 900w" sizes="(max-width: 600px) 45vw, 290px" type="image/avif">
+<source srcset="/images/gallery/teardown-480.webp 480w, /images/gallery/teardown.webp 900w" sizes="(max-width: 600px) 45vw, 290px" type="image/webp">
+<img src="/images/gallery/teardown.jpg" srcset="/images/gallery/teardown-480.jpg 480w, /images/gallery/teardown.jpg 900w" sizes="(max-width: 600px) 45vw, 290px" alt="A laptop motherboard with the camera module disconnected." width="900" height="1200" loading="lazy" decoding="async">
 </picture>
 <figcaption>firmware extraction</figcaption>
 </figure>
 
 <figure>
 <picture>
-<source srcset="/images/gallery/opened-up.avif" type="image/avif">
-<source srcset="/images/gallery/opened-up.webp" type="image/webp">
-<img src="/images/gallery/opened-up.jpg" alt="The inside of a laptop with the battery and RAM visible." width="900" height="1200" loading="eager" decoding="async">
+<source srcset="/images/gallery/opened-up-480.avif 480w, /images/gallery/opened-up.avif 900w" sizes="(max-width: 600px) 45vw, 290px" type="image/avif">
+<source srcset="/images/gallery/opened-up-480.webp 480w, /images/gallery/opened-up.webp 900w" sizes="(max-width: 600px) 45vw, 290px" type="image/webp">
+<img src="/images/gallery/opened-up.jpg" srcset="/images/gallery/opened-up-480.jpg 480w, /images/gallery/opened-up.jpg 900w" sizes="(max-width: 600px) 45vw, 290px" alt="The inside of a laptop with the battery and RAM visible." width="900" height="1200" loading="lazy" decoding="async">
 </picture>
 <figcaption>battery disconnected :)</figcaption>
 </figure>
 
 <figure>
 <picture>
-<source srcset="/images/gallery/parts.avif" type="image/avif">
-<source srcset="/images/gallery/parts.webp" type="image/webp">
-<img src="/images/gallery/parts.jpg" alt="Two RAM sticks and a guitar pick on a desk." width="900" height="1200" loading="eager" decoding="async">
+<source srcset="/images/gallery/parts-480.avif 480w, /images/gallery/parts.avif 900w" sizes="(max-width: 600px) 45vw, 290px" type="image/avif">
+<source srcset="/images/gallery/parts-480.webp 480w, /images/gallery/parts.webp 900w" sizes="(max-width: 600px) 45vw, 290px" type="image/webp">
+<img src="/images/gallery/parts.jpg" srcset="/images/gallery/parts-480.jpg 480w, /images/gallery/parts.jpg 900w" sizes="(max-width: 600px) 45vw, 290px" alt="Two RAM sticks and a guitar pick on a desk." width="900" height="1200" loading="lazy" decoding="async">
 </picture>
 <figcaption>i would like to say i'm rich, but this is only 16 gigs.</figcaption>
 </figure>
 
 <figure>
 <picture>
-<source srcset="/images/gallery/emerge.avif" type="image/avif">
-<source srcset="/images/gallery/emerge.webp" type="image/webp">
-<img src="/images/gallery/emerge.jpg" alt="A terminal showing emerge package output." width="900" height="1200" loading="eager" decoding="async">
+<source srcset="/images/gallery/emerge-480.avif 480w, /images/gallery/emerge.avif 900w" sizes="(max-width: 600px) 45vw, 290px" type="image/avif">
+<source srcset="/images/gallery/emerge-480.webp 480w, /images/gallery/emerge.webp 900w" sizes="(max-width: 600px) 45vw, 290px" type="image/webp">
+<img src="/images/gallery/emerge.jpg" srcset="/images/gallery/emerge-480.jpg 480w, /images/gallery/emerge.jpg 900w" sizes="(max-width: 600px) 45vw, 290px" alt="A terminal showing emerge package output." width="900" height="1200" loading="lazy" decoding="async">
 </picture>
 <figcaption>4am gentoo install</figcaption>
 </figure>
 
 <figure>
 <picture>
-<source srcset="/images/gallery/system.avif" type="image/avif">
-<source srcset="/images/gallery/system.webp" type="image/webp">
-<img src="/images/gallery/system.jpg" alt="A laptop screen showing system information." width="900" height="1200" loading="eager" decoding="async">
+<source srcset="/images/gallery/system-480.avif 480w, /images/gallery/system.avif 900w" sizes="(max-width: 600px) 45vw, 290px" type="image/avif">
+<source srcset="/images/gallery/system-480.webp 480w, /images/gallery/system.webp 900w" sizes="(max-width: 600px) 45vw, 290px" type="image/webp">
+<img src="/images/gallery/system.jpg" srcset="/images/gallery/system-480.jpg 480w, /images/gallery/system.jpg 900w" sizes="(max-width: 600px) 45vw, 290px" alt="A laptop screen showing system information." width="900" height="1200" loading="lazy" decoding="async">
 </picture>
 <figcaption>summer gentoo install</figcaption>
 </figure>
 
 <figure>
 <picture>
-<source srcset="/images/gallery/benchmarks.avif" type="image/avif">
-<source srcset="/images/gallery/benchmarks.webp" type="image/webp">
-<img src="/images/gallery/benchmarks.jpg" alt="A benchmark results table." width="1200" height="1060" loading="eager" decoding="async">
+<source srcset="/images/gallery/benchmarks-480.avif 480w, /images/gallery/benchmarks.avif 1200w" sizes="(max-width: 600px) 45vw, 290px" type="image/avif">
+<source srcset="/images/gallery/benchmarks-480.webp 480w, /images/gallery/benchmarks.webp 1200w" sizes="(max-width: 600px) 45vw, 290px" type="image/webp">
+<img src="/images/gallery/benchmarks.jpg" srcset="/images/gallery/benchmarks-480.jpg 480w, /images/gallery/benchmarks.jpg 1200w" sizes="(max-width: 600px) 45vw, 290px" alt="A benchmark results table." width="1200" height="1060" loading="lazy" decoding="async">
 </picture>
 <figcaption>aim training is fun</figcaption>
 </figure>
